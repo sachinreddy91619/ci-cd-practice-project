@@ -1,0 +1,351 @@
+Git Hub Actions : -
+-------------------------- >
+
+software development life cycle : we have many steps here while developing the an software,
+.> Developing the code 
+.> Build in the code
+.> Testing the code [ unit testing, integration testing, regression testing]
+.> The we release the product. [ deploy the project ]
+.>   dev # staging 
+             # production 
+
+
+Continuous Integration :-
+------------------------------ >
+.> Here the Build , Test is  made has automation.
+.> 
+
+Continuous deployment/delivery :-
+-------------------------------- >
+.> Releasing of your end product : if we make this step  has automation the we can say that 
+ .> 
+
+
+# CI----- > Cdelivery ..........> manually approval .........> Cdeplyment :-
+
+we can  implement the CICD in many ways :- 
+------------------------------------------------------ >
+@ A. Built-in Git-based CI/CD
+
+These are directly connected to your Git repo.
+
+Examples:
+GitHub Actions (for GitHub repos)
+GitLab CI/CD (for GitLab repos)
+Bitbucket Pipelines (for Bitbucket)
+Azure DevOps Pipelines (Azure Repos)
+
+@ B. External CI/CD tools
+------------------------------------------------- >
+These connect to Git but run outside it.
+Examples:
+Jenkins  (very popular)
+Circle CI
+Travis CI
+Bamboo
+TeamCity
+
+These tools watch your Git repo and trigger pipelines when you push code.
+
+@ C. Cloud provider CI/CD
+
+These are part of cloud platforms.
+
+Examples:
+AWS CodePipeline + CodeBuild + CodeDeploy
+Google Cloud Build
+Azure Pipelines
+Used when your project is heavily cloud-based.
+So in short:
+🔹 You can set up CI/CD in at least 10+ different ways depending on the platform and tools.
+
+But the concept is always the same:
+Push code
+Test runs
+Build runs
+Deploy runs
+
+
+Typical GitHub Actions CI/CD flow :- 
+-------------------------------------------- >
+
+Developer → push to main branch
+      ↓
+GitHub Actions starts
+      ↓
+Install dependencies
+      ↓
+Run tests
+      ↓
+Build project
+      ↓
+Deploy to server / cloud / VM / Vercel / EC2 / Netlify
+
+
+
+Different types of CI/CD by behavior :- 
+---------------------------------------------- >
+When code is deployed automatically, it can be:
+
+1) Auto-deploy on main
+You described this one
+
+2) Manual approval deploy
+Needs button click (for safety)
+
+3) Staging → Production pipeline
+First deploy to staging, then to prod
+
+4) Tag based deploy
+Deploys only when version tag is created
+
+5) Environment based deploy
+main → prod
+dev → dev environment
+
+Your type =
+Direct production deployment on main branch
+
+
+
+CICD TOOLS:-
+-------------------- >
+
+1) GIT HUB ACTIONS  2019
+2) JENLINS     2011
+3) CIRCLE CI
+4) TRAVIS CI
+5) GITLAB CI CD
+6) BAMBOO
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+What is the Git hub Actions:
+.> Git hub actions is  a continuous integartion and continuous delivery ( cicd) platform build directly into github.
+.> It allows you to automate various tasks within your software development workflow/
+
+Github Actions : Componenets:
+Workflow
+Jobs
+Events
+Actions
+Runners
+
+# WORK-FLOW :-
+It is nothing but an complete set of instructions for automation. [Automation plan ]
+.> A work flows is a configure automated process that will run one or more jobs.
+.> Workflow are defined in the  github/workflows directory in  a repository.
+.> Work flows are defined by a YAML , file.
+.github/workflows/your_workflow_name.yml
+
+What a workflow contains
+
+A workflow defines:
+  When it should run (Events)
+  What it should do (Jobs)
+  The steps inside those jobs
+  The environment it runs on (Runner)
+
+Workflow = The whole automation file (the full CI/CD plan)
+
+
+# EVENTS :-  Events – The trigger point
+.> An event is an specific ctivity in an repository that will triggers a workflow run .
+.> For example activity can be originated from github when someone creates a pull, request , 
+opens an issue, or pushes a commit to a repository.
+.>  Events are things that happen in your repository.
+They trigger the workflow.
+Event = The trigger (when to start)
+
+
+# JOBS:-
+.> A job is a set of steps in a workflow that is executed on the same runner.
+.> Each step is either a shell, script thatv will be executed, or an action that will be run.
+.> Steps are executed in order and are dependent on each other.
+Jobs – Major tasks inside a workflow :-
+.> A job is a big unit of work inside a workflow.
+.> Each job runs in its own environment
+
+Example:- 
+-------------- >
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+  test:
+    runs-on: ubuntu-latest
+Run in parallel by default
+Or you can make one depend on another using needs
+
+
+# RUNNERS
+.> A runners is a server that runs your workflows when they'ar triggered.
+.> Each runner can run a single job at a time.
+.> GitHub provides githosted runners also we can created self hosted runners to run our workflows.
+
+Runners – The machine that runs jobs.
+A runner is the computer (machine) that executes your job.
+They are two types of the runners:-
+[ ONE ]
+.> GitHub-Hosted Runners, these are managed by the Github only.
+.> here Github- hosted runners  machine maintenance and upgrades are taken care of you.
+.> Receive automatic updates for the operating system, pre installed packages and tools, and the self hosted runner application.
+.> here we ahve teh free minutes on your Github plan, with per-minutes rates applied after surpassing the free minutes.
+.> 
+# runs-on: ubuntu-latest
+
+ex:-  runs-on: ubuntu-latest
+
+# Options include:= > 
+ubuntu-latest
+windows-latest
+macos-latest
+
+[ TWO ]
+.> Self-hosted runners (your own server)
+.> Here the runner is a system that you deploy and manage to execute jobs GitHub Actions on gitHub .com
+.> You are responsible for updating the operating system, and all other software
+.> 
+# runs-on: self-hosted
+
+You need special software
+More control
+On-prem servers
+
+Runner = The system/machine where your workflow runs
+
+# ACTIONS:
+.> An actions is a custom application for the github actions platform that performs a complex but frequently repeated task.
+.> An action is a reusable step that performs a specific task.
+.> Its like an function.
+
+EX OF THE ACTION SYSTEM:-
+---------------------------------- >
+steps:
+ - uses: actions/checkout@v4        [ download your repe to runner ]
+ - uses: actions/setup-node@v3    [ install node.js ]
+   with:
+     node-version: '18'
+ - run: npm install
+ction = A reusable step that does part of your job
+
+
+
+Variable in teh workflow:-
+----------------------------------- >
+
+
+A:) Varibales for the single WorkFlows:-
+.> We define the work-flows using the "env".
+
+name: Testing workflow variables
+
+on: 
+    workflow_dispatch
+env:
+    cloud: google-cloud   [[[ This is an varibale an its scope is the complte work flow ]]]
+jobs:
+    greeting_job :
+        runs-on: ubuntu-latest
+     env: 
+        Greeting: Hello     [[[ This is also an varible but its scope is this particular  job action only ]]]]
+     steps: 
+         -name: "Say hello mona it's Monday"
+           run : echo "$Greeting $First_Name is using $cloud!"
+           env:
+              First_Name: Sachin
+
+B:) Variable for the Multiple Workflow :- 
+
+    We can alos define the repo Level variables also :
+ .> In order to access the we need to use the ${{ vars.PROJECT_ID }} !"  
+
+C:)  Variables for the Context from Github Metadata:-   [[[  pre defined  repo level varibales ]]] 
+   Contextx are a way to access information about workflows runs, variables, runner, environments, jobs, steps, 
+
+name : Testing Context Variables
+
+on:
+   workflow_dispatch
+env: 
+cloud : google-cloud
+
+jobs:
+   test_context_variables:
+         runs-on: ubuntu-latest
+         steps: 
+             - name : "Checking context varibales"
+                run : 
+                     echo " Repository Name :  ${{ githib.repository }} "
+                     echo " WorkFlow Name :  ${{ githib.workflow }} "
+                     echo " Triggered By :  ${{ githib.trigggering_actor }} "
+
+here we are not defined any of these varibales : githib.repository,  githib.workflow, githib.trigggering_actor
+These all comes by default we can use them
+
+.> 
+D :) Input for manually Triggered Workflow:-
+
+Note : To use the secrete we need to use this  ${{ secrets.GITHUB_TOKEN }}
+
+
+
+
+
+D: ) InPut for Manually Triggered Workflow:-
+
+
+NOTE POINTS : -
+---------------------- >
+
+.> When your workflow runs, GitHub doesn’t run it inside your laptop.
+It runs it on a runner.
+.> 
+GitHub-Hosted Runner :-
+.>  runs-on: ubuntu-latest
+.> “GitHub, use YOUR computer (your servers) to run my code”
+
+Advantages of GitHub-Hosted Runner
+No setup required
+Free minutes available
+Very fast
+Always updated
+No maintenance
+Used by 80%+ companies
+
+
+Disadvantages :- 
+Limited control
+Limited resources
+Can’t install heavy special software
+Time limits
+Costs money for big projects
+
+SELF HOSTED RUNNER : -
+------------------------------- >
+.> Here instead of GitHub’s machine, you use your own server, laptop, EC2, office system as a runner.
+runs-on: self-hosted
+
+Now GitHub waits for YOUR machine to pick up the job.
+
+This runner can be:
+Your laptop
+Office server
+AWS EC2
+On-prem data center
+Powerful GPU machine
+
+Advantages of Self-Hosted Runner
+Full control
+More power (RAM/CPU)
+Custom software allowed
+Faster for internal apps
+No GitHub minute limits
+
+Disadvantages
+You must:
+Maintain the server
+Update it
+Secure it
+Keep it running 24/7
+
